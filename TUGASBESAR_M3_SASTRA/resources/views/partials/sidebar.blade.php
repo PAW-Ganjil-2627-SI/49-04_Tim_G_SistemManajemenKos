@@ -34,8 +34,7 @@
     </div>
 
     <div class="sidebar-bottom">
-        <div class="avatar">RK</div>
-        <div class="user-meta"><strong>Pengelola Kos</strong><span>Administrator</span></div>
-        <span class="user-menu" aria-hidden="true">···</span>
+        <div class="avatar">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</div>
+        <div class="user-meta"><strong>{{ auth()->user()->name }}</strong><span>{{ auth()->user()->roleLabel() }}</span></div>
     </div>
 </aside>
