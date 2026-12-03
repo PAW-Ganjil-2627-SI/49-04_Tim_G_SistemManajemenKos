@@ -22,7 +22,7 @@ Route::middleware('auth')->group(function () {
 
     // ===== Modul C: Housekeeper (Iq) =====
     // Tambahkan route Housekeeper di bagian ini.
-    Route::resource('housekeepers', HousekeeperController::class);
+    
 
     // ===== Modul D: Inventaris Aset (Sas) =====
     Route::get('/', [AssetController::class, 'index'])
