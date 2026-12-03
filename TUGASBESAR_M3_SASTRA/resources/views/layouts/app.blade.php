@@ -20,7 +20,11 @@
                 <div class="topbar-right">
                     <span class="today">{{ now()->locale('id')->translatedFormat('l, d F Y') }}</span>
                     <span class="topbar-divider"></span>
-                    <span class="topbar-avatar">RK</span>
+                    <span class="topbar-avatar" aria-label="Pengguna {{ auth()->user()->name }}">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button class="logout-button" type="submit">Keluar</button>
+                    </form>
                 </div>
             </header>
 

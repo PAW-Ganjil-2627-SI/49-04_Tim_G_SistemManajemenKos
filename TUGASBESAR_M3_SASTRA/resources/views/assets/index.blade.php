@@ -10,10 +10,12 @@
             <h1>Manajemen aset</h1>
             <p class="page-subtitle">Pantau dan kelola seluruh inventaris properti kos Anda.</p>
         </div>
-        <a class="button button-primary" href="{{ route('assets.create') }}">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            Tambah aset
-        </a>
+        @if (auth()->user()->hasRole(\App\Models\User::ROLE_ADMIN))
+            <a class="button button-primary" href="{{ route('assets.create') }}">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                Tambah aset
+            </a>
+        @endif
     </div>
 
     <section class="stats-grid" aria-label="Ringkasan aset">
@@ -82,13 +84,17 @@
         <div class="table-wrap">
             <table class="asset-table">
                 <thead>
-                    <tr><th>ASET</th><th>KATEGORI</th><th>LOKASI</th><th>JUMLAH</th><th>KONDISI</th><th>NILAI / UNIT</th><th></th></tr>
+                    <tr><th>ASET</th><th>KATEGORI</th><th>LOKASI</th><th>JUMLAH</th><th>KONDISI</th><th>NILAI / UNIT</th>@if (auth()->user()->hasRole(\App\Models\User::ROLE_ADMIN))<th></th>@endif</tr>
                 </thead>
                 <tbody>
                     @forelse ($assets as $asset)
                         <tr>
                             <td>
-                                <a class="asset-name" href="{{ route('assets.show', $asset) }}">{{ $asset->name }}</a>
+                                @if (auth()->user()->hasRole(\App\Models\User::ROLE_ADMIN))
+                                    <a class="asset-name" href="{{ route('assets.show', $asset) }}">{{ $asset->name }}</a>
+                                @else
+                                    <span class="asset-name">{{ $asset->name }}</span>
+                                @endif
                                 <span class="asset-date">Ditambahkan {{ $asset->created_at->locale('id')->translatedFormat('d M Y') }}</span>
                             </td>
                             <td><span class="category-pill">{{ $asset->category }}</span></td>
@@ -96,6 +102,7 @@
                             <td><span class="quantity-cell">{{ number_format($asset->quantity, 0, ',', '.') }} <small>unit</small></span></td>
                             <td><span class="condition-pill condition-{{ \Illuminate\Support\Str::slug($asset->asset_condition) }}"><span></span>{{ $asset->asset_condition }}</span></td>
                             <td><span class="price-cell">Rp {{ number_format((float) $asset->price, 0, ',', '.') }}</span></td>
+                            @if (auth()->user()->hasRole(\App\Models\User::ROLE_ADMIN))
                             <td class="action-cell">
                                 <a class="icon-button" href="{{ route('assets.show', $asset) }}" aria-label="Lihat {{ $asset->name }}" title="Lihat detail">
                                     <svg viewBox="0 0 24 24" fill="none"><path d="M2.8 12s3.2-6 9.2-6 9.2 6 9.2 6-3.2 6-9.2 6-9.2-6-9.2-6Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg>
@@ -111,6 +118,7 @@
                                     </button>
                                 </form>
                             </td>
+                            @endif
                         </tr>
                     @empty
                         <tr><td class="empty-cell" colspan="7">
