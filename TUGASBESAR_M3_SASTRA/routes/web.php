@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AssetController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\HousekeeperController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -22,7 +23,7 @@ Route::middleware('auth')->group(function () {
 
     // ===== Modul C: Housekeeper (Iq) =====
     // Tambahkan route Housekeeper di bagian ini.
-    
+    Route::resource('housekeepers', HousekeeperController::class);
 
     // ===== Modul D: Inventaris Aset (Sas) =====
     Route::get('/', [AssetController::class, 'index'])
