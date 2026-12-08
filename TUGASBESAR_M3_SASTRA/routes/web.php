@@ -3,6 +3,7 @@
 use App\Http\Controllers\AssetController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HousekeeperController;
+use App\Http\Controllers\PenghuniController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -20,6 +21,12 @@ Route::middleware('auth')->group(function () {
 
     // ===== Modul B: Data Penghuni (Jdm) =====
     // Tambahkan route Data Penghuni di bagian ini.
+    Route::resource('penghuni', PenghuniController::class)
+        ->except('destroy')
+        ->middleware('role:admin,penghuni');
+    Route::delete('penghuni/{penghuni}', [PenghuniController::class, 'destroy'])
+        ->name('penghuni.destroy')
+        ->middleware('role:admin');
 
     // ===== Modul C: Housekeeper (Iq) =====
     // Tambahkan route Housekeeper di bagian ini.
