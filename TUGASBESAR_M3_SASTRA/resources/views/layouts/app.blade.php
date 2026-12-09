@@ -12,18 +12,11 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
-            corePlugins: {
-                preflight: false,
-            },
             theme: {
                 extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
                     colors: {
-                        brand: {
-                            50: '#ecfdf5',
-                            500: '#10b981',
-                            600: '#059669',
-                            700: '#047857',
-                        }
+                        brand: { 50: '#ecf8f3', 100: '#d3f0e3', 500: '#1f9d6e', 600: '#17855d', 700: '#116b4b' }
                     }
                 }
             }
