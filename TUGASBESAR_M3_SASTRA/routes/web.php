@@ -3,7 +3,14 @@
 use App\Http\Controllers\AssetController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HousekeeperController;
+use App\Models\Asset;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/api/assets', function () {
+    return Asset::query()
+        ->orderBy('id')
+        ->get(['id', 'name', 'category', 'quantity', 'asset_condition', 'status']);
+})->name('api.assets.index');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
