@@ -3,7 +3,15 @@
 use App\Http\Controllers\AssetController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HousekeeperController;
+use App\Http\Controllers\PenghuniController;
+use App\Models\Asset;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/api/assets', function () {
+    return Asset::query()
+        ->orderBy('id')
+        ->get(['id', 'name', 'category', 'quantity', 'asset_condition', 'status']);
+})->name('api.assets.index');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -20,6 +28,12 @@ Route::middleware('auth')->group(function () {
 
     // ===== Modul B: Data Penghuni (Jdm) =====
     // Tambahkan route Data Penghuni di bagian ini.
+    Route::resource('penghuni', PenghuniController::class)
+        ->except('destroy')
+        ->middleware('role:admin,penghuni');
+    Route::delete('penghuni/{penghuni}', [PenghuniController::class, 'destroy'])
+        ->name('penghuni.destroy')
+        ->middleware('role:admin');
 
     // ===== Modul C: Housekeeper (Iq) =====
     // Tambahkan route Housekeeper di bagian ini.
