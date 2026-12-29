@@ -19,7 +19,7 @@ class HousekeeperSeeder extends Seeder
                 'name' => 'Siti Aminah',
                 'task' => 'Kebersihan Kamar',
                 'assigned_area' => 'Lantai 1 (Kamar 101–110)',
-                'shift' => 'Pagi',
+                'shift' => 'Shift Pagi',
                 'phone' => '081234567801',
                 'status' => 'Aktif',
                 'joined_date' => '2025-01-15',
@@ -27,9 +27,9 @@ class HousekeeperSeeder extends Seeder
             ],
             [
                 'name' => 'Budi Santoso',
-                'task' => 'Kebersihan Area Umum',
+                'task' => 'Area Umum & Lorong',
                 'assigned_area' => 'Lobi, Koridor & Tangga',
-                'shift' => 'Pagi',
+                'shift' => 'Shift Pagi',
                 'phone' => '081234567802',
                 'status' => 'Aktif',
                 'joined_date' => '2025-03-10',
@@ -37,13 +37,13 @@ class HousekeeperSeeder extends Seeder
             ],
             [
                 'name' => 'Dewi Lestari',
-                'task' => 'Laundry & Linen',
-                'assigned_area' => 'Ruang Laundry Lantai 1',
-                'shift' => 'Siang',
+                'task' => 'Kamar Mandi & Sanitasi',
+                'assigned_area' => 'Lantai 2 (Kamar Mandi Umum)',
+                'shift' => 'Shift Siang',
                 'phone' => '081234567803',
                 'status' => 'Aktif',
                 'joined_date' => '2025-06-01',
-                'notes' => 'Menangani cucian sprei, sarung bantal, dan gorden.',
+                'notes' => 'Pembersihan sanitasi dan pengisian ulang perlengkapan mandi.',
             ],
         ];
 
