@@ -4,6 +4,7 @@ use App\Http\Controllers\AssetController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HousekeeperController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\KosController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -15,8 +16,22 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
 Route::middleware('auth')->group(function () {
-    // ===== Modul A: Master Kamar (Je) =====
-    // Tambahkan route Master Kamar di bagian ini.
+   // ===== Modul A: Master Kamar (Je) =====
+Route::get('/kos', [KosController::class, 'index'])
+    ->name('kos.index');
+
+Route::middleware('role:admin')->group(function () {
+    Route::get('/kos/create', [KosController::class, 'create'])
+        ->name('kos.create');
+    Route::post('/kos', [KosController::class, 'store'])
+        ->name('kos.store');
+    Route::get('/kos/{id}/edit', [KosController::class, 'edit'])
+        ->name('kos.edit');
+    Route::put('/kos/{id}', [KosController::class, 'update'])
+        ->name('kos.update');
+    Route::delete('/kos/{id}', [KosController::class, 'destroy'])
+        ->name('kos.destroy');
+});
 
     // ===== Modul B: Data Penghuni (Jdm) =====
     // Tambahkan route Data Penghuni di bagian ini.

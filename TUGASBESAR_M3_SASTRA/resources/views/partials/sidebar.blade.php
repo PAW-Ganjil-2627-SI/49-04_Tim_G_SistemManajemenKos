@@ -8,11 +8,13 @@
 
     <div class="sidebar-label">MENU UTAMA</div>
     <nav class="side-nav" aria-label="Navigasi utama">
-        <a class="nav-link" href="#">
+        <a class="nav-link {{ request()->routeIs('kos.*') ? 'active' : '' }}"
+   href="{{ route('kos.index') }}">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5v-9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 21v-7h8v7M7 10h.01M17 10h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
             <span>Master Kamar</span>
         </a>
-        <a class="nav-link" href="#">
+        <a class="nav-link {{ request()->routeIs('kos.*') ? 'active' : '' }}"
+   href="{{ route('kos.index') }}">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5.2a3.5 3.5 0 0 1 0 6.6M17 14a6 6 0 0 1 4.5 5.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
             <span>Data Penghuni</span>
         </a>
